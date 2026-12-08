@@ -39,6 +39,7 @@
     </ul>
 
     <h2>3. Data accessed from TikTok</h2>
+    <div class="note"><strong>Experimental.</strong> The TikTok integration is currently experimental and limited to the TikTok <strong>Sandbox</strong> environment of the owner's own developer app, with the owner's own accounts. It has not been submitted to, or approved by, TikTok's app review.</div>
     <p>Only after the owner signs in on TikTok's official page and approves the requested permissions, the application reads, <strong>read-only</strong>:</p>
     <table>
       <thead><tr><th>Permission</th><th>Data</th></tr></thead>
@@ -54,15 +55,16 @@
     <h2>4. Data accessed from other platforms</h2>
     <ul>
       <li><strong>YouTube</strong> (YouTube API Services): the owner's channel, videos, comments and analytics, public information about channels the owner chooses to follow, and the content the owner chooses to publish. By using these features the owner is also bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; Google's handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
-      <li><strong>Facebook and Instagram</strong> (Meta Graph API): the owner's Facebook Page and Instagram professional account, their posts, comments and insights, and the content the owner chooses to publish.</li>
+      <li><strong>Facebook and Instagram</strong> (Meta Graph API): the owner's Facebook Page and Instagram professional account, their posts, comments and insights, the content the owner chooses to publish, public information about Instagram professional accounts the owner chooses to follow, and the results of Instagram hashtag searches run by the owner.</li>
       <li>Comments read on these platforms may include the public name and text of people who commented on the owner's content. They are displayed only so the owner can read and answer them.</li>
     </ul>
 
     <h2>5. Where data is stored</h2>
     <ul>
       <li><strong>Secrets and tokens</strong> — the TikTok app's client secret, the TikTok refresh token and the tokens of the other platforms are stored in the <strong>Windows Credential Manager</strong> of the owner's computer. The short-lived TikTok access token is kept in memory only. Secrets and tokens are never written to the database, logs, backups or source code.</li>
-      <li><strong>Data read from the platforms</strong> — stored in a local database on the owner's computer. For TikTok, only the latest snapshot of the profile and public videos is kept; it is replaced at each refresh. Most data received from YouTube and Meta is deleted automatically after at most 30 days without refresh.</li>
-      <li><strong>Backups</strong> — local backups made by the owner contain the database, never secrets or tokens.</li>
+      <li><strong>Data read from the platforms</strong> — stored in a local database on the owner's computer. For TikTok, only the latest snapshot of the profile and public videos is kept; it is replaced at each refresh and stays until it is deleted from the application. Data received from YouTube and Meta that has not been refreshed for 30 days is deleted automatically when the application starts; Instagram hashtag search results are kept for at most 7 days. Comments the owner has replied to are kept with the reply history until deleted.</li>
+      <li><strong>Account record</strong> — after a disconnection, the local database keeps a minimal record of each connected account (display name, username if available and platform account identifier) and an activity log of actions such as “connected” or “revoked”, which never contains tokens or secrets.</li>
+      <li><strong>Backups</strong> — local backups contain a copy of the database (and therefore of the data described above), never secrets or tokens. By default they are saved in the <code>backups</code> folder of the application's data folder; another folder can be chosen in the settings.</li>
     </ul>
 
     <h2>6. Sharing</h2>
@@ -70,7 +72,7 @@
 
     <h2>7. Authorizations and revocation</h2>
     <ul>
-      <li>Each platform's permissions are requested on the platform's official sign-in page, opened in the system browser. The application never asks for a password.</li>
+      <li>Each platform's permissions are requested on the platform's official sign-in page, opened in the system browser. The application never asks for the password of a platform account.</li>
       <li><strong>TikTok</strong>: <em>Remove access at TikTok</em> in the application revokes the authorization through TikTok's official revocation endpoint and deletes the local tokens. Access can also be removed from the TikTok app's settings.</li>
       <li><strong>YouTube</strong>: from the application, or at <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</li>
       <li><strong>Facebook and Instagram</strong>: from the application, or in Facebook's settings (Business Integrations).</li>
@@ -79,11 +81,19 @@
     <h2>8. Deleting data</h2>
     <ul>
       <li>In the application, each connection offers <em>Disconnect</em>, <em>Remove access</em> and the deletion of the locally stored data (for TikTok: <em>Delete TikTok snapshots</em> and <em>Forget configuration</em>, which also removes the client key and secret from the computer).</li>
-      <li>Uninstalling the application and deleting its data folder removes all local data. Nothing remains on any PrintFlow server, because there is none.</li>
+      <li><strong>Complete deletion</strong> requires all of the following:
+        <ol>
+          <li>removing access on each platform (from the application or the platform's settings);</li>
+          <li>deleting the application's data folder (<code>%APPDATA%\studio.printflow.app</code>), which contains the database and the default backups;</li>
+          <li>deleting any backups saved in another folder or copied elsewhere;</li>
+          <li>deleting the credentials kept in the Windows Credential Manager (Control Panel › Credential Manager › Windows Credentials, entries related to “PrintFlow Studio”) — for TikTok, <em>Forget configuration</em> in the application already removes them (<em>Disconnect</em> removes only the TikTok token).</li>
+        </ol>
+      </li>
+      <li>Uninstalling the application alone does not necessarily remove these items. Nothing remains on any PrintFlow server, because there is none.</li>
     </ul>
 
     <h2>9. Security</h2>
-    <p>All connections to the platforms use HTTPS to an allow-list of official API addresses. The sign-in return is received only on the computer itself (<code>127.0.0.1</code>), protected by PKCE and a one-time state value. The application has no general access to the computer's files and never modifies the owner's original files.</p>
+    <p>All connections to the platforms use HTTPS to an allow-list of official API addresses. The sign-in return is received only on the computer itself (loopback address), with a one-time state value; YouTube and TikTok sign-ins are also protected by PKCE. The application has no general access to the computer's files and never modifies or deletes the owner's original files.</p>
 
     <h2>10. Children</h2>
     <p>The application is a personal tool for an adult content creator and is not directed to children.</p>
@@ -92,7 +102,7 @@
     <p>This policy will be updated before the application uses any new kind of data or permission. The effective date at the top shows the latest version; the version history is public in the website's repository.</p>
 
     <h2>12. Contact</h2>
-    <p>Questions about this policy can be sent through the <a href="https://github.com/breakface28/printflow-studio-website/issues">issue tracker of this website's repository</a>.</p>
+    <p>Questions or requests about this policy: <a href="mailto:3dprintflowpro@gmail.com">3dprintflowpro@gmail.com</a>.</p>
   </main>
 
   <footer class="site">
