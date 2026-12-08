@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy Policy — PrintFlow Studio</title>
+  <meta name="description" content="Privacy Policy of PrintFlow Studio: data accessed, local storage, authorizations, revocation and deletion.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32">PrintFlow Studio</a>
+      <nav class="links" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap legal">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: December 8, 2026</p>
+
+    <div class="note"><strong>In short:</strong> PrintFlow Studio is a personal desktop application used by its owner on their own Windows computer. It has no server: data read from the owner's accounts stays on that computer, is never sold or shared, and can be deleted at any time.</div>
+
+    <h2>1. Who this policy concerns</h2>
+    <p>PrintFlow Studio (“the application”) is developed by an independent 3D printing content creator (“the owner”) and used only by the owner, to manage the owner's own YouTube, Facebook, Instagram and TikTok accounts. The application is not offered to other users.</p>
+
+    <h2>2. No server, no tracking</h2>
+    <ul>
+      <li>The application communicates directly between the owner's computer and the official APIs of the platforms. There is no PrintFlow server and no copy of the data is sent to the developer or to any third party.</li>
+      <li>The application contains no advertising, no analytics, no telemetry and no tracking.</li>
+      <li>This website sets no cookies, uses no analytics or tracking tools and loads no external resources. It is hosted on GitHub Pages; GitHub may process technical data such as IP addresses to serve the pages (see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>).</li>
+    </ul>
+
+    <h2>3. Data accessed from TikTok</h2>
+    <p>Only after the owner signs in on TikTok's official page and approves the requested permissions, the application reads, <strong>read-only</strong>:</p>
+    <table>
+      <thead><tr><th>Permission</th><th>Data</th></tr></thead>
+      <tbody>
+        <tr><td><code>user.info.basic</code></td><td>Account identifier for this app (<code>open_id</code>) and display name.</td></tr>
+        <tr><td><code>user.info.profile</code> (optional)</td><td>Username, profile link and verified status.</td></tr>
+        <tr><td><code>user.info.stats</code></td><td>Follower, following, likes and video counts.</td></tr>
+        <tr><td><code>video.list</code></td><td>The account's public videos: identifier, title, description, publication date, duration, share link, and view, like, comment and share counts.</td></tr>
+      </tbody>
+    </table>
+    <p>The application does not request permissions to post, edit or delete content, does not access direct messages, and does not download profile pictures or video thumbnails from TikTok. TikTok data is used only to display the owner's own profile and statistics inside the application.</p>
+
+    <h2>4. Data accessed from other platforms</h2>
+    <ul>
+      <li><strong>YouTube</strong> (YouTube API Services): the owner's channel, videos, comments and analytics, public information about channels the owner chooses to follow, and the content the owner chooses to publish. By using these features the owner is also bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; Google's handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+      <li><strong>Facebook and Instagram</strong> (Meta Graph API): the owner's Facebook Page and Instagram professional account, their posts, comments and insights, and the content the owner chooses to publish.</li>
+      <li>Comments read on these platforms may include the public name and text of people who commented on the owner's content. They are displayed only so the owner can read and answer them.</li>
+    </ul>
+
+    <h2>5. Where data is stored</h2>
+    <ul>
+      <li><strong>Secrets and tokens</strong> — the TikTok app's client secret, the TikTok refresh token and the tokens of the other platforms are stored in the <strong>Windows Credential Manager</strong> of the owner's computer. The short-lived TikTok access token is kept in memory only. Secrets and tokens are never written to the database, logs, backups or source code.</li>
+      <li><strong>Data read from the platforms</strong> — stored in a local database on the owner's computer. For TikTok, only the latest snapshot of the profile and public videos is kept; it is replaced at each refresh. Most data received from YouTube and Meta is deleted automatically after at most 30 days without refresh.</li>
+      <li><strong>Backups</strong> — local backups made by the owner contain the database, never secrets or tokens.</li>
+    </ul>
+
+    <h2>6. Sharing</h2>
+    <p>Data is never sold, rented or shared. It is sent to a platform only when the owner explicitly asks the application to publish content or post a reply on that platform.</p>
+
+    <h2>7. Authorizations and revocation</h2>
+    <ul>
+      <li>Each platform's permissions are requested on the platform's official sign-in page, opened in the system browser. The application never asks for a password.</li>
+      <li><strong>TikTok</strong>: <em>Remove access at TikTok</em> in the application revokes the authorization through TikTok's official revocation endpoint and deletes the local tokens. Access can also be removed from the TikTok app's settings.</li>
+      <li><strong>YouTube</strong>: from the application, or at <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</li>
+      <li><strong>Facebook and Instagram</strong>: from the application, or in Facebook's settings (Business Integrations).</li>
+    </ul>
+
+    <h2>8. Deleting data</h2>
+    <ul>
+      <li>In the application, each connection offers <em>Disconnect</em>, <em>Remove access</em> and the deletion of the locally stored data (for TikTok: <em>Delete TikTok snapshots</em> and <em>Forget configuration</em>, which also removes the client key and secret from the computer).</li>
+      <li>Uninstalling the application and deleting its data folder removes all local data. Nothing remains on any PrintFlow server, because there is none.</li>
+    </ul>
+
+    <h2>9. Security</h2>
+    <p>All connections to the platforms use HTTPS to an allow-list of official API addresses. The sign-in return is received only on the computer itself (<code>127.0.0.1</code>), protected by PKCE and a one-time state value. The application has no general access to the computer's files and never modifies the owner's original files.</p>
+
+    <h2>10. Children</h2>
+    <p>The application is a personal tool for an adult content creator and is not directed to children.</p>
+
+    <h2>11. Changes</h2>
+    <p>This policy will be updated before the application uses any new kind of data or permission. The effective date at the top shows the latest version; the version history is public in the website's repository.</p>
+
+    <h2>12. Contact</h2>
+    <p>Questions about this policy can be sent through the <a href="https://github.com/breakface28/printflow-studio-website/issues">issue tracker of this website's repository</a>.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 PrintFlow Studio · personal project</span>
+      <span><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </footer>
+</body>
+</html>

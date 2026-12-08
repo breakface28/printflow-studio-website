@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>PrintFlow Studio — personal desktop app for a 3D printing creator</title>
+  <meta name="description" content="PrintFlow Studio is a personal Windows desktop application that helps an independent 3D printing content creator organize ideas, prepare publications and read the statistics of their own social media accounts.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32">PrintFlow Studio</a>
+      <nav class="links" aria-label="Main">
+        <a href="./" aria-current="page">Home</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">Personal desktop application · Windows</span>
+      <h1>One place to run a <span class="grad">3D printing channel</span>.</h1>
+      <p class="lead">PrintFlow Studio is a Windows desktop application built by and for an independent 3D printing content creator. It brings together content ideas, publication preparation and the statistics of the creator's own YouTube, Facebook, Instagram and TikTok accounts — on a single computer, without any server.</p>
+    </section>
+
+    <section>
+      <div class="note">
+        <strong>Personal use.</strong> PrintFlow Studio is not a public service and is not sold or distributed. It is used only by its owner, to manage the owner's own accounts. This website exists to describe the application and to publish its Terms of Service and Privacy Policy.
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <div class="grid grid-2">
+        <div class="card"><h3>Runs locally</h3><p>The application and its database live on the owner's Windows computer. There is no PrintFlow server, no account to create and no cloud storage.</p></div>
+        <div class="card"><h3>Official APIs only</h3><p>It connects to each platform through its official API and the platform's own sign-in page in the system browser. No scraping, no private APIs, no browser automation.</p></div>
+        <div class="card"><h3>Secrets kept safe</h3><p>Access tokens and app secrets are stored in the Windows Credential Manager — never in the database, logs, backups or source code.</p></div>
+        <div class="card"><h3>You stay in control</h3><p>Every publication and every reply is confirmed manually. Automatic replies are off. Connections can be revoked and local data deleted at any time.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card"><h3>Ideas &amp; library</h3><p>Content ideas with statuses and tags, projects, and a library of 3D models and reference notes.</p></div>
+        <div class="card"><h3>Publishing</h3><p>Prepare titles, descriptions, hashtags and thumbnails once, then publish to YouTube, a Facebook Page and an Instagram professional account. TikTok publishing stays manual: the app prepares the content and opens TikTok.</p></div>
+        <div class="card"><h3>Carousel Studio</h3><p>Design image carousels, export them as images or video, publish them to a Facebook Page or export them for manual posting elsewhere.</p></div>
+        <div class="card"><h3>Comments</h3><p>Read comments on the owner's YouTube, Facebook and Instagram content and answer them — each reply validated by hand.</p></div>
+        <div class="card"><h3>Statistics</h3><p>Views, followers and engagement of the owner's own accounts, shown on a dashboard, with missing values never filled in.</p></div>
+        <div class="card"><h3>Backups</h3><p>Local backups of the database, which never contain tokens or secrets.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>TikTok integration</h2>
+      <p>PrintFlow Studio uses <strong>TikTok Login Kit for Desktop</strong> so the owner can connect their own TikTok account and read, <strong>read-only</strong>:</p>
+      <table>
+        <thead><tr><th>Permission</th><th>What it is used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>user.info.basic</code></td><td>Identify the connected account (display name, account identifier).</td></tr>
+          <tr><td><code>user.info.profile</code> (optional)</td><td>Show the @username, profile link and verified badge.</td></tr>
+          <tr><td><code>user.info.stats</code></td><td>Show the follower, following, likes and video counts of the account in the application.</td></tr>
+          <tr><td><code>video.list</code></td><td>List the account's public videos with their view, like, comment and share counts.</td></tr>
+        </tbody>
+      </table>
+      <p>The application does not request any permission to post, edit or delete content on TikTok. Sign-in happens on TikTok's official page in the system browser; the authorization is returned to the computer itself (<code>127.0.0.1</code>) and can be revoked at any time from the application or from TikTok.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 PrintFlow Studio · personal project</span>
+      <span><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </footer>
+</body>
+</html>
