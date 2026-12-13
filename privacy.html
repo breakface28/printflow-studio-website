@@ -24,7 +24,7 @@
 
   <main class="wrap legal">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: December 8, 2026</p>
+    <p class="meta">Effective date: December 13, 2026</p>
 
     <div class="note"><strong>In short:</strong> PrintFlow Studio is a personal desktop application used by its owner on their own Windows computer. It has no server: data read from the owner's accounts stays on that computer, is never sold or shared, and can be deleted at any time.</div>
 
@@ -50,7 +50,7 @@
         <tr><td><code>video.list</code></td><td>The account's public videos: identifier, title, description, publication date, duration, share link, and view, like, comment and share counts.</td></tr>
       </tbody>
     </table>
-    <p>The application does not request permissions to post, edit or delete content, does not access direct messages, and does not download profile pictures or video thumbnails from TikTok. TikTok data is used only to display the owner's own profile and statistics inside the application.</p>
+    <p>The application does not request permissions to post, edit or delete content, does not read comments or direct messages, and does not download profile pictures or video thumbnails from TikTok. TikTok data is used only to display the owner's own profile, statistics and their evolution inside the application.</p>
 
     <h2>4. Data accessed from other platforms</h2>
     <ul>
@@ -62,7 +62,7 @@
     <h2>5. Where data is stored</h2>
     <ul>
       <li><strong>Secrets and tokens</strong> — the TikTok app's client secret, the TikTok refresh token and the tokens of the other platforms are stored in the <strong>Windows Credential Manager</strong> of the owner's computer. The short-lived TikTok access token is kept in memory only. Secrets and tokens are never written to the database, logs, backups or source code.</li>
-      <li><strong>Data read from the platforms</strong> — stored in a local database on the owner's computer. For TikTok, only the latest snapshot of the profile and public videos is kept; it is replaced at each refresh and stays until it is deleted from the application. Data received from YouTube and Meta that has not been refreshed for 30 days is deleted automatically when the application starts; Instagram hashtag search results are kept for at most 7 days. Comments the owner has replied to are kept with the reply history until deleted.</li>
+      <li><strong>Data read from the platforms</strong> — stored in a local database on the owner's computer. For TikTok, the application keeps the latest snapshot of the profile and public videos (replaced at each refresh) and a daily history of the account's counters (followers, following, likes received, number of public videos and total views of the public videos), with at most one entry per day; both stay until they are deleted from the application. Data received from YouTube and Meta that has not been refreshed for 30 days is deleted automatically when the application starts; Instagram hashtag search results are kept for at most 7 days. Comments the owner has replied to are kept with the reply history until deleted.</li>
       <li><strong>Account record</strong> — after a disconnection, the local database keeps a minimal record of each connected account (display name, username if available and platform account identifier) and an activity log of actions such as “connected” or “revoked”, which never contains tokens or secrets.</li>
       <li><strong>Backups</strong> — local backups contain a copy of the database (and therefore of the data described above), never secrets or tokens. By default they are saved in the <code>backups</code> folder of the application's data folder; another folder can be chosen in the settings.</li>
     </ul>
@@ -80,7 +80,7 @@
 
     <h2>8. Deleting data</h2>
     <ul>
-      <li>In the application, each connection offers <em>Disconnect</em>, <em>Remove access</em> and the deletion of the locally stored data (for TikTok: <em>Delete TikTok snapshots</em> and <em>Forget configuration</em>, which also removes the client key and secret from the computer).</li>
+      <li>In the application, each connection offers <em>Disconnect</em>, <em>Remove access</em> and the deletion of the locally stored data (for TikTok: <em>Delete TikTok snapshots and history</em> and <em>Forget configuration</em>, which also removes the client key and secret from the computer).</li>
       <li><strong>Complete deletion</strong> requires all of the following:
         <ol>
           <li>removing access on each platform (from the application or the platform's settings);</li>
