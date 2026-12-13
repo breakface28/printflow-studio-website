@@ -24,7 +24,7 @@
 
   <main class="wrap legal">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: December 13, 2026</p>
+    <p class="meta">Effective date: December 13, 2026 (updated for TikTok drafts, watch list and local usage statistics)</p>
 
     <div class="note"><strong>In short:</strong> PrintFlow Studio is a personal desktop application used by its owner on their own Windows computer. It has no server: data read from the owner's accounts stays on that computer, is never sold or shared, and can be deleted at any time.</div>
 
@@ -40,7 +40,7 @@
 
     <h2>3. Data accessed from TikTok</h2>
     <div class="note"><strong>Experimental.</strong> The TikTok integration is currently experimental and limited to the TikTok <strong>Sandbox</strong> environment of the owner's own developer app, with the owner's own accounts. It has not been submitted to, or approved by, TikTok's app review.</div>
-    <p>Only after the owner signs in on TikTok's official page and approves the requested permissions, the application reads, <strong>read-only</strong>:</p>
+    <p>Only after the owner signs in on TikTok's official page and approves the requested permissions, the application reads:</p>
     <table>
       <thead><tr><th>Permission</th><th>Data</th></tr></thead>
       <tbody>
@@ -48,9 +48,11 @@
         <tr><td><code>user.info.profile</code> (optional)</td><td>Username, profile link and verified status.</td></tr>
         <tr><td><code>user.info.stats</code></td><td>Follower, following, likes and video counts.</td></tr>
         <tr><td><code>video.list</code></td><td>The account's public videos: identifier, title, description, publication date, duration, share link, and view, like, comment and share counts.</td></tr>
+        <tr><td><code>video.upload</code> (optional)</td><td>Only if the owner enables “TikTok drafts”: a video file chosen by the owner in the application is sent to the owner's TikTok inbox as a draft, after an explicit confirmation each time. The application then reads the processing status of that upload. Nothing is posted by the application: the owner finishes and posts the draft in the TikTok app.</td></tr>
       </tbody>
     </table>
-    <p>The application does not request permissions to post, edit or delete content, does not read comments or direct messages, and does not download profile pictures or video thumbnails from TikTok. TikTok data is used only to display the owner's own profile, statistics and their evolution inside the application.</p>
+    <p>The application never requests the direct posting permission (<code>video.publish</code>), does not edit or delete content, does not read comments or direct messages, and does not download profile pictures or video thumbnails from TikTok. TikTok data is used only to display the owner's own profile, statistics and their evolution inside the application, and to help the owner publish manually.</p>
+    <p><strong>Watch list (oEmbed).</strong> The owner may save links to public TikTok videos or profiles. For a saved video link, the application calls TikTok's public oEmbed endpoint (<code>https://www.tiktok.com/oembed</code>) without signing in, and keeps only whether the video is available and, when TikTok provides them, its identifier, title, author name and author link. The embed HTML, scripts and thumbnails returned by oEmbed are never stored or displayed. Profile links are simple bookmarks; no data is read about other creators' profiles.</p>
 
     <h2>4. Data accessed from other platforms</h2>
     <ul>
@@ -62,7 +64,8 @@
     <h2>5. Where data is stored</h2>
     <ul>
       <li><strong>Secrets and tokens</strong> — the TikTok app's client secret, the TikTok refresh token and the tokens of the other platforms are stored in the <strong>Windows Credential Manager</strong> of the owner's computer. The short-lived TikTok access token is kept in memory only. Secrets and tokens are never written to the database, logs, backups or source code.</li>
-      <li><strong>Data read from the platforms</strong> — stored in a local database on the owner's computer. For TikTok, the application keeps the latest snapshot of the profile and public videos (replaced at each refresh) and a daily history of the account's counters (followers, following, likes received, number of public videos and total views of the public videos), with at most one entry per day; both stay until they are deleted from the application. Data received from YouTube and Meta that has not been refreshed for 30 days is deleted automatically when the application starts; Instagram hashtag search results are kept for at most 7 days. Comments the owner has replied to are kept with the reply history until deleted.</li>
+      <li><strong>Data read from the platforms</strong> — stored in a local database on the owner's computer. For TikTok, the application keeps the latest snapshot of the profile and public videos (replaced at each refresh), a daily history of the account's counters (followers, following, likes received, number of public videos and total views of the public videos) and a daily history of each public video's counters (title, publication date, views, likes, comments and shares) used to estimate the views gained over a period, with at most one entry per day; all stay until they are deleted from the application. A daily snapshot is taken automatically when the application opens (at most once a day; this can be turned off). The watch list and the status of draft uploads (an upload identifier and its status, never tokens or upload addresses) stay until deleted. Data received from YouTube and Meta that has not been refreshed for 30 days is deleted automatically when the application starts; Instagram hashtag search results are kept for at most 7 days. Comments the owner has replied to are kept with the reply history until deleted.</li>
+      <li><strong>Usage statistics</strong> — the application records, only on the owner's computer, the number of sessions and the time it was open and in use. Nothing is sent anywhere; there is no telemetry.</li>
       <li><strong>Account record</strong> — after a disconnection, the local database keeps a minimal record of each connected account (display name, username if available and platform account identifier) and an activity log of actions such as “connected” or “revoked”, which never contains tokens or secrets.</li>
       <li><strong>Backups</strong> — local backups contain a copy of the database (and therefore of the data described above), never secrets or tokens. By default they are saved in the <code>backups</code> folder of the application's data folder; another folder can be chosen in the settings.</li>
     </ul>
